@@ -1,0 +1,3 @@
+User-agent: *
+Disallow:
+# The page uses a noindex HTML directive.

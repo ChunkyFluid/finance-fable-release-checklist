@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>Finance Fable · Release tracker</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f6f3eb;
+      --surface: #fffdf8;
+      --ink: #162b24;
+      --muted: #465c51;
+      --accent: #1b6246;
+      --accent-dark: #103c2d;
+      --line: #d3dbd0;
+      --soft: #e9f0e8;
+      --warning: #8a3318;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      line-height: 1.55;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--paper); }
+    header { color: #fffdf8; background: var(--accent-dark); padding: 2.5rem 0 2rem; }
+    .wrap { width: min(100% - 2rem, 53rem); margin-inline: auto; }
+    .brand { margin: 0; font-weight: 700; color: #cce7d4; }
+    h1, h2 { font-family: Georgia, "Times New Roman", serif; }
+    h1 { margin: .2rem 0 .65rem; font-size: clamp(2.5rem, 7vw, 4.4rem); line-height: 1.05; letter-spacing: -.045em; }
+    h2 { margin: 0; font-size: clamp(1.65rem, 4vw, 2.1rem); letter-spacing: -.025em; line-height: 1.2; }
+    .release-state { margin: 0; max-width: 38rem; color: #eef5ed; }
+    .updated { margin: 1rem 0 0; color: #cce7d4; font-size: .875rem; }
+    .updated a { color: inherit; text-underline-offset: .2em; }
+    main { padding: 1.5rem 0 3rem; }
+    .panel, .checklist, details { background: var(--surface); border: 1px solid var(--line); border-radius: .8rem; }
+    .panel { padding: clamp(1rem, 3vw, 1.5rem); }
+    .progress-line, .section-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .4rem 1rem; }
+    .count { font-size: .88rem; font-weight: 650; color: var(--muted); font-variant-numeric: tabular-nums; }
+    progress { display: block; width: 100%; height: .7rem; margin: .9rem 0 1rem; border: 0; border-radius: 1rem; overflow: hidden; background: var(--soft); }
+    progress::-webkit-progress-bar { background: var(--soft); }
+    progress::-webkit-progress-value { background: var(--accent); }
+    progress::-moz-progress-bar { background: var(--accent); }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; }
+    button, .filter { min-height: 2.75rem; border: 1px solid var(--line); border-radius: .45rem; background: var(--surface); color: var(--ink); font: inherit; font-size: .88rem; font-weight: 620; }
+    button { padding: .45rem .75rem; cursor: pointer; }
+    .filter { display: inline-flex; align-items: center; gap: .45rem; padding: .45rem .7rem; cursor: pointer; }
+    button:hover, .filter:hover, .task:hover { background: var(--soft); }
+    .notice { color: var(--muted); font-size: .86rem; margin: .65rem 0 0; }
+    #feedback { margin: 0; color: var(--warning); }
+    #feedback:not(:empty) { margin-top: .45rem; }
+    nav { display: flex; flex-wrap: wrap; gap: .35rem 1.05rem; padding: 1rem .15rem .1rem; }
+    nav a, footer a { color: var(--accent-dark); text-underline-offset: .25em; }
+    section, details { margin-top: 1.6rem; scroll-margin-top: 1rem; }
+    .section-head { margin: 0 0 .65rem .1rem; }
+    .checklist { margin: 0; padding: 0; list-style: none; overflow: hidden; }
+    .checklist li + li { border-top: 1px solid var(--line); }
+    .task { display: flex; align-items: flex-start; gap: .75rem; min-height: 3.5rem; padding: .75rem 1rem; cursor: pointer; }
+    .task:focus-within { outline: 2px solid var(--accent); outline-offset: -2px; }
+    input[type="checkbox"] { margin: .16rem 0 0; width: 1.15rem; height: 1.15rem; flex: none; accent-color: var(--accent); }
+    .filter input { margin: 0; }
+    .task strong { display: block; font-size: .96rem; }
+    .task small { display: block; color: var(--muted); font-size: .855rem; margin-top: .16rem; }
+    .task:has(input:checked) strong { color: var(--accent); }
+    .task:has(input:disabled) { cursor: default; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .empty { display: grid; place-items: center start; margin: 0; min-height: 3rem; color: var(--muted); padding-inline: 1rem; }
+    details { padding: .75rem 1rem; }
+    summary { cursor: pointer; font-weight: 700; }
+    details ul { margin: .6rem 0 .2rem; padding-left: 1.3rem; color: var(--muted); }
+    details li + li { margin-top: .25rem; }
+    footer { display: flex; flex-wrap: wrap; gap: .35rem 1.15rem; margin-top: 1.35rem; font-size: .875rem; }
+    [hidden] { display: none !important; }
+    @media (max-width: 31rem) {
+      header { padding: 1.75rem 0 1.45rem; }
+      .wrap { width: calc(100% - 1.25rem); }
+      .task { padding-inline: .75rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <p class="brand">Finance Fable</p>
+      <h1>Release tracker</h1>
+      <p class="release-state">TestFlight build 44 is available for iPhone and iPad testing.</p>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="panel">
+      <div class="progress-line">
+        <h2 id="progress-heading">App Review checklist</h2>
+        <span class="count" id="total-count" aria-live="polite"></span>
+      </div>
+      <progress id="progress" aria-labelledby="progress-heading" value="0" max="1"></progress>
+      <div class="controls" hidden id="controls">
+        <label class="filter"><input id="hide-completed" type="checkbox"> Hide completed</label>
+        <button type="button" id="download">Download progress</button>
+        <button type="button" id="import">Import progress</button>
+        <input type="file" id="progress-file" accept=".json,application/json" aria-label="Progress file" hidden>
+      </div>
+      <p class="notice" id="save-note">Checkmarks save in this browser. To move your progress, download it here and import the file on your other device.</p>
+      <p class="notice" id="feedback" role="status"></p>
+      <noscript><p class="notice">Enable JavaScript to save checkmarks and view progress.</p></noscript>
+    </div>
+    <nav aria-label="Checklist sections">
+      <a href="#iphone">iPhone</a>
+      <a href="#ipad">iPad</a>
+      <a href="#data-tests">Bank sync and data</a>
+      <a href="#subscriptions">Sandbox and screenshots</a>
+      <a href="#review">Before App Review</a>
+      <a href="#launch">After Apple approval</a>
+    </nav>
+    <section id="iphone" data-stage="review">
+      <div class="section-head"><h2>iPhone</h2><span class="count" data-count></span></div>
+      <ul class="checklist">
+        <li>
+          <label class="task">
+            <input type="checkbox" id="iphone-build44-install">
+            <span><strong>Install build 44 and test first sign-in</strong><small>Open TestFlight → Finance Fable → Update or Install and confirm 1.0.0 (44). For clean-install coverage, use a test login. Complete MFA and confirm Home opens. Put the app in the background and reopen it to confirm the same workspace.</small></span>
+          </label>
+        </li>
+        <li>
+          <label class="task">
+            <input type="checkbox" id="iphone-build44-passkey">
+            <span><strong>Test passkey or biometric sign-in</strong><small>From All tools → Settings → Passkeys &amp; biometrics, confirm a passkey is available. At sign-in, use “Use a passkey instead” and approve with Face ID, Touch ID, or the device passcode as supported. Keep the authenticator available as a fallback.</small></span>
+          </label>
+        </li>
+        <li>
+          <label class="task">
+            <input type="checkbox" id="iphone-build44-savings-rate">
+            <span><strong>Check Savings rate wording</strong><small>Open All tools → Money in &amp; out → Savings rate → About the savings rate. Expect “Refunds reduce attributable spending. Unidentified deposits stay outside confirmed income.”</small></span>
+          </label>
+        </li>
+        <li>
+          <label class="task">
+            <input type="checkbox" id="iphone-build44-legal-links">
+            <span><strong>Open all three Membership legal links</strong><small>Open All tools → Membership → Terms &amp; privacy. Check Terms of service, Apple standard license agreement, and Privacy policy. Verify each opens, the December 7 Privacy Policy renders, and you can return to Membership.</small></span>
+          </label>
+        </li>
+      </ul>
+      <p class="empty" hidden>All tasks in this section are complete.</p>
+    </section>
+
+    <section id="ipad" data-stage="review">
+      <div class="section-head"><h2>iPad</h2><span class="count" data-count></span></div>
+      <ul class="checklist">
+        <li>
+          <label class="task">
+            <input type="checkbox" id="ipad-build44-upgrade">
+            <span><strong>Update to build 44 and reopen</strong><small>In TestFlight confirm 1.0.0 (44). Open Finance Fable, confirm the expected workspace, test passkey or biometric sign-in where supported, then background and reopen the app.</small></span>
+          </label>
+        </li>
+        <li>
+          <label class="task">
+            <input type="checkbox" id="ipad-build44-orientation">
+            <span><strong>Check portrait and landscape</strong><small>Open Home, Transactions, Cash flow and Membership in both orientations. Use the sidebar when visible and All tools in the compact layout. Search, open a transaction, dismiss the keyboard and return. Check that amounts, menus, date controls and buttons remain readable and reachable.</small></span>
+          </label>
+        </li>
+      </ul>
+      <p class="empty" hidden>All tasks in this section are complete.</p>
+    </section>
+
+    <section id="data-tests" data-stage="review">
+      <div class="section-head"><h2>Bank sync and data</h2><span class="count" data-count></span></div>
+      <ul class="checklist">
+        <li>
+          <label class="task">
+            <input type="checkbox" id="build44-run-sync">
+            <span><strong>Run one normal sync with an eligible linked bank</strong><small>In All tools → Settings → Connections, choose Connect and sync → Sync all accounts. On wide iPad use Bank connections in the sidebar. Expect “Bank sync finished” and an updated last-successful timestamp on the connection. Check the status if the app says the update is partial or pending.</small></span>
+          </label>
+        </li>
+        <li>
+          <label class="task">
+            <input type="checkbox" id="device-build44-plaid-logos">
+            <span><strong>Check a Plaid logo and a category icon on both devices</strong><small>Open All tools → Transactions → Search transactions. On a new or changed Plaid row with eligible artwork, compare the logo, merchant, date and amount in the list and detail. Also check Home’s Recent activity or Recent transactions when the row appears there. Check an item without artwork for a category icon. Older unchanged transactions may keep category icons. If the provider returns no eligible artwork, leave the logo check open.</small></span>
+          </label>
+        </li>
+        <li>
+          <label class="task">
+            <input type="checkbox" id="device-bank-return">
+            <span><strong>Test bank linking, browser return and reconnect</strong><small>Use an approved test connection. In Connections tap Link a bank, complete the authorization and confirm the browser returns to Finance Fable. Test Reconnect bank when the test connection offers it and verify the connection status refreshes.</small></span>
+          </label>
+        </li>
+        <li>
+          <label class="task">
+            <input type="checkbox" id="device-calculations">
+            <span><strong>Spot-check calculations with test data</strong><small>A manual deposit and a linked PayPal purchase should each count once. An amount labeled Currency not reported stays out of USD totals.</small></span>
+          </label>
+        </li>
+        <li>
+          <label class="task">
+            <input type="checkbox" id="device-household-access">
+            <span><strong>Retest Viewer removal in a disposable household</strong><small>With the Viewer signed in on another device, use Settings → Household → Members → Member options → Remove member as the test owner. On the former Viewer’s device, reopen and confirm the old shared transactions, details and CSV export are inaccessible.</small></span>
+          </label>
+        </li>
+        <li>
+          <label class="task">
+            <input type="checkbox" id="device-account-deletion">
+            <span><strong>Retest deletion with a separate disposable login</strong><small>Open Settings → Security and account deletion → Delete account. After confirmation, verify the test account is signed out and the former login is rejected.</small></span>
+          </label>
+        </li>
+      </ul>
+      <p class="empty" hidden>All tasks in this section are complete.</p>
+    </section>
+
+    <section id="subscriptions" data-stage="review">
+      <div class="section-head"><h2>Sandbox and screenshots</h2><span class="count" data-count></span></div>
+      <ul class="checklist">
+        <li>
+          <label class="task">
+            <input type="checkbox" id="membership-capture">
+            <span><strong>Capture the Membership offers on iPhone</strong><small>Before either purchase, open All tools → Membership → Membership options. Keep the native screenshot showing the offer price and period. Capture both offers, using one original if both fit legibly. Test targets are $9.99 monthly and $90.00 yearly.</small></span>
+          </label>
+        </li>
+        <li>
+          <label class="task">
+            <input type="checkbox" id="sandbox-monthly">
+            <span><strong>Buy and restore Monthly in Sandbox</strong><small>Use a dedicated test-account pair. Tap Subscribe monthly, check the price and period in Apple’s sheet, then verify Membership and a paid view unlock. Reopen or reinstall and sign in with the same pair. Tap Restore purchases, under Membership options → Manage membership if needed. Check that paid access returns.</small></span>
+          </label>
+        </li>
+        <li>
+          <label class="task">
+            <input type="checkbox" id="sandbox-yearly">
+            <span><strong>Buy and restore Yearly in Sandbox</strong><small>Use a separate test-account pair. Tap Subscribe yearly, check the price and period in Apple’s sheet, then verify Membership and a paid view unlock. Reopen or reinstall and sign in with the same pair. Tap Restore purchases and check that paid access returns.</small></span>
+          </label>
+        </li>
+        <li>
+          <label class="task">
+            <input type="checkbox" id="sandbox-expiry">
+            <span><strong>Verify Sandbox renewal and expiry</strong><small>Turn renewal off for one disposable subscription and verify access through expiry. After expiry, check that access ends and the purchase option returns.</small></span>
+          </label>
+        </li>
+        <li>
+          <label class="task">
+            <input type="checkbox" id="device-results">
+            <span><strong>Record both device results and retest fixes</strong><small>Keep the build, device, operating-system version, time and result. For a failure, record the screen and steps in private TestFlight feedback and redact account or bank details.</small></span>
+          </label>
+        </li>
+      </ul>
+      <p class="empty" hidden>All tasks in this section are complete.</p>
+    </section>
+
+    <section id="review" data-stage="review">
+      <div class="section-head"><h2>Before App Review</h2><span class="count" data-count></span></div>
+      <ul class="checklist">
+        <li>
+          <label class="task">
+            <input type="checkbox" id="review-monthly-ready">
+            <span><strong>Upload the private Monthly review screenshot</strong><small>In App Store Connect, open the Monthly product → App Review Information → Screenshot. Verify the upload finishes and the product is ready to submit.</small></span>
+          </label>
+        </li>
+        <li>
+          <label class="task">
+            <input type="checkbox" id="review-yearly-ready">
+            <span><strong>Upload the private Yearly review screenshot</strong><small>Repeat for Yearly. Confirm the intended offer is visible in each uploaded image.</small></span>
+          </label>
+        </li>
+        <li>
+          <label class="task">
+            <input type="checkbox" id="review-purchase-login">
+            <span><strong>Verify separate reviewer purchase access</strong><small>Verify a Sandbox-eligible purchase-review login in a clean or expired state and confirm the existing fictional walkthrough login still works. Record access instructions privately in App Store Connect.</small></span>
+          </label>
+        </li>
+        <li>
+          <label class="task">
+            <input type="checkbox" id="review-publish-privacy">
+            <span><strong>Confirm and publish App Privacy answers</strong><small>Check the signed candidate, direct Plaid image requests, current policy, and the final App Privacy label.</small></span>
+          </label>
+        </li>
+        <li>
+          <label class="task">
+            <input type="checkbox" id="review-final-content-rights">
+            <span><strong>Confirm Plaid and listing content rights</strong><small>Confirm the permitted scope of merchant artwork display and URL retention. Review third-party listing material and the App Store content-rights declaration.</small></span>
+          </label>
+        </li>
+        <li>
+          <label class="task">
+            <input type="checkbox" id="review-listing-validation">
+            <span><strong>Rerun final listing and Business validation</strong><small>Check storefront and product metadata, screenshots and previews, agreements, export compliance, and the reviewer instructions.</small></span>
+          </label>
+        </li>
+        <li>
+          <label class="task">
+            <input type="checkbox" id="review-select-build">
+            <span><strong>Select the accepted build and confirm Manual Release</strong><small>After both devices pass, select the accepted TestFlight build on the version 1.0 draft. Recheck final validation and confirm Manual Release.</small></span>
+          </label>
+        </li>
+        <li>
+          <label class="task">
+            <input type="checkbox" id="review-submit">
+            <span><strong>Get approval and send the first submission</strong><small>After approval, include version 1.0, the Membership subscription group, Monthly and Yearly together. Record the App Review submission ID privately.</small></span>
+          </label>
+        </li>
+      </ul>
+      <p class="empty" hidden>All tasks in this section are complete.</p>
+    </section>
+
+    <section id="launch" data-stage="launch">
+      <div class="section-head"><h2>After Apple approval</h2><span class="count" data-count></span></div>
+      <ul class="checklist">
+        <li>
+          <label class="task">
+            <input type="checkbox" id="launch-apple-payments">
+            <span><strong>Verify production purchase readiness</strong><small>Confirm the authorized launch configuration and entitlement delivery before enabling customer purchases.</small></span>
+          </label>
+        </li>
+        <li>
+          <label class="task">
+            <input type="checkbox" id="launch-operational-readiness">
+            <span><strong>Clear the final release checks</strong><small>Verify support, incident ownership and recovery readiness for the release.</small></span>
+          </label>
+        </li>
+        <li>
+          <label class="task">
+            <input type="checkbox" id="launch-publish">
+            <span><strong>Approve Manual Release and verify the storefront</strong><small>After the owner approves release, check the U.S. listing, install, sign-in, StoreKit prices and service health.</small></span>
+          </label>
+        </li>
+      </ul>
+      <p class="empty" hidden>All tasks in this section are complete.</p>
+    </section>
+  </main>
+  <script>
+    (() => {
+      const storageKey = "finance-fable-release-progress-v1";
+      const format = "finance-fable-release-progress";
+      const groups = [...document.querySelectorAll("section")].map(section => ({
+        countsForReview: section.dataset.stage === "review",
+        tasks: [...section.querySelectorAll(".task input")],
+        count: section.querySelector("[data-count]"),
+        checklist: section.querySelector(".checklist"),
+        empty: section.querySelector(".empty"),
+      }));
+      const tasks = groups.flatMap(group => group.tasks);
+      const taskIds = new Set(tasks.map(task => task.id));
+      const reviewTasks = groups.filter(group => group.countsForReview).flatMap(group => group.tasks);
+      const hideCompleted = document.querySelector("#hide-completed");
+      const totalCount = document.querySelector("#total-count");
+      const progress = document.querySelector("#progress");
+      const fileInput = document.querySelector("#progress-file");
+      const note = document.querySelector("#save-note");
+      const savedMessage = note.textContent;
+      const feedback = document.querySelector("#feedback");
+      let completedIds = new Set();
+
+      function parseProgress(json) {
+        const data = JSON.parse(json);
+        if (data?.format !== format || data.version !== 1 ||
+            !Array.isArray(data.completed) || data.completed.length > 1000 ||
+            data.completed.some(id => typeof id !== "string" || !/^[a-z0-9-]{1,100}$/.test(id))) {
+          throw new Error("Invalid release progress file");
+        }
+        return data.completed.filter(id => taskIds.has(id));
+      }
+
+      function serializeProgress() {
+        return JSON.stringify({ format, version: 1, completed: [...completedIds] }, null, 2);
+      }
+
+      function updateStorage() {
+        try {
+          localStorage.setItem(storageKey, serializeProgress());
+          note.textContent = savedMessage;
+          return true;
+        } catch {
+          note.textContent = "This browser could not save progress locally. Download it before closing the page.";
+          return false;
+        }
+      }
+
+      function render() {
+        for (const group of groups) {
+          let completed = 0;
+          for (const task of group.tasks) {
+            task.checked = task.defaultChecked || completedIds.has(task.id);
+            task.disabled = task.defaultChecked;
+            task.closest("li").hidden = hideCompleted.checked && task.checked;
+            if (task.checked) completed++;
+          }
+          group.count.textContent = `${completed} of ${group.tasks.length} complete`;
+          group.checklist.hidden = hideCompleted.checked && completed === group.tasks.length;
+          group.empty.hidden = !group.checklist.hidden;
+        }
+        const completed = reviewTasks.filter(task => task.checked).length;
+        progress.max = reviewTasks.length || 1;
+        progress.value = completed;
+        totalCount.textContent = `${completed} of ${reviewTasks.length} complete`;
+      }
+
+      try {
+        const current = localStorage.getItem(storageKey);
+        if (current !== null) completedIds = new Set(parseProgress(current));
+      } catch {
+        note.textContent = "Saved progress could not be read. You can import a progress file or start from the checklist.";
+      }
+
+      document.querySelector("#controls").hidden = false;
+      render();
+      for (const [index, task] of tasks.entries()) {
+        task.addEventListener("change", () => {
+          if (task.checked) {
+            completedIds.add(task.id);
+          } else {
+            completedIds.delete(task.id);
+          }
+          updateStorage();
+          render();
+          if (task.closest("li").hidden) {
+            const next = tasks.slice(index + 1).find(candidate => !candidate.checked);
+            (next ?? hideCompleted).focus();
+          }
+        });
+      }
+      hideCompleted.addEventListener("change", render);
+      document.querySelector("#download").addEventListener("click", () => {
+        const url = URL.createObjectURL(new Blob([serializeProgress()], { type: "application/json" }));
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "finance-fable-release-progress.json";
+        document.body.append(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      });
+      document.querySelector("#import").addEventListener("click", () => fileInput.click());
+      fileInput.addEventListener("change", async () => {
+        const file = fileInput.files[0];
+        fileInput.value = "";
+        if (!file) return;
+        try {
+          if (file.size > 128_000) throw new Error("Progress file is too large");
+          for (const id of parseProgress(await file.text())) completedIds.add(id);
+          const persisted = updateStorage();
+          render();
+          feedback.textContent = persisted ? "Progress imported and saved." : "Progress imported for this session.";
+        } catch {
+          feedback.textContent = "Could not read that progress file. Select a Finance Fable release progress download.";
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
