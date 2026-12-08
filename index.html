@@ -302,6 +302,12 @@
       <ul class="checklist">
         <li>
           <label class="task">
+            <input type="checkbox" id="build45-draft-preflight" checked>
+            <span><strong>Listing, prices and reviewer demo verified</strong><small>Apple shows a free U.S. download, $9.99 monthly and $90.00 yearly for new subscribers. The saved reviewer login passed MFA and opened the fictional workspace. Build 45 now includes the device checklist in TestFlight’s What to Test.</small></span>
+          </label>
+        </li>
+        <li>
+          <label class="task">
             <input type="checkbox" id="review-monthly-ready">
             <span><strong>Upload the private Monthly screenshot</strong><small>In App Store Connect, open Monthly → App Review Information → Screenshot. Check the uploaded offer and wait for processing. Verify Monthly is Ready to Submit.</small></span>
           </label>
@@ -315,25 +321,25 @@
         <li>
           <label class="task">
             <input type="checkbox" id="review-purchase-login">
-            <span><strong>Verify separate reviewer purchase access</strong><small>Verify a clean or expired sandbox purchase-review login and the fictional walkthrough login. Add their tested instructions privately in App Store Connect.</small></span>
+            <span><strong>Verify separate reviewer purchase access</strong><small>The walkthrough login passed. After the sandbox purchase and restore tests, verify that the separate purchase-review account can buy again in a clean or expired state. Save its tested instructions privately in App Store Connect.</small></span>
           </label>
         </li>
         <li>
           <label class="task">
             <input type="checkbox" id="review-publish-privacy">
-            <span><strong>Approve and publish the App Privacy answers</strong><small>Check the signed candidate, direct Plaid image requests, the current policy and support disclosures against the final label.</small></span>
+            <span><strong>Approve and publish the App Privacy answers</strong><small>The saved answers cover build 45’s signed manifests. Confirm how the image provider retains or links request data, and confirm actual phone-number and support practices. Then approve and publish the label.</small></span>
           </label>
         </li>
         <li>
           <label class="task">
             <input type="checkbox" id="review-final-content-rights">
-            <span><strong>Confirm Plaid and listing content rights</strong><small>Verify the terms for displaying merchant artwork and retaining its URL. Review third-party listing material and the App Store content-rights declaration.</small></span>
+            <span><strong>Resolve the merchant artwork declaration</strong><small>Build 45 can display third-party merchant logos. Verify rights to display the supplied logos, retain their URLs and use any marks shown in listing media. Then correct Apple’s existing “no third-party content” answer.</small></span>
           </label>
         </li>
         <li>
           <label class="task">
-            <input type="checkbox" id="review-listing-validation">
-            <span><strong>Check the listing and Business requirements</strong><small>Review screenshot crops in Apple’s Media Manager, the alternate iPhone screenshots, previews, metadata, agreements and tax and banking status.</small></span>
+            <input type="checkbox" id="review-listing-validation" checked>
+            <span><strong>Listing media and Business checks complete</strong><small>Four older screenshots were removed from the alternate iPhone display size so Apple can scale the current iPhone set. Six screenshots and a preview remain for each primary device. Both agreements, banking, tax and compliance showed Active.</small></span>
           </label>
         </li>
         <li>
@@ -401,6 +407,7 @@
         <li>The website and mobile API serve the audited release. Readiness, legal links and access checks passed after both migrations. The existing sync worker passed its health check.</li>
         <li>The two designated testers can access sandbox plans. Regular customer Apple purchases remain disabled.</li>
         <li>Apple’s draft has build 40 selected with Manual Release and zero review submissions.</li>
+        <li>Apple’s saved privacy draft covers the data types and purposes declared in the signed app. The privacy and support links are working. Free and Paid Apps agreements, banking, tax and compliance showed Active.</li>
       </ul>
     </details>
   </main>
