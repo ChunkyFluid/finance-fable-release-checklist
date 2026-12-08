@@ -7,7 +7,7 @@
   <meta name="robots" content="noindex, nofollow, noarchive">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-  <title>Finance Fable · Release tracker</title>
+  <title>Finance Fable · Build 45 release checklist</title>
   <style>
     :root {
       color-scheme: light;
@@ -84,8 +84,8 @@
   <header>
     <div class="wrap">
       <p class="brand">Finance Fable</p>
-      <h1>Release tracker</h1>
-      <p class="release-state">TestFlight build 44 is available for iPhone and iPad testing.</p>
+      <h1>Build 45 release checklist</h1>
+      <p class="release-state">Finance Fable 1.0.0 (45) is available in internal TestFlight. The matching website and API are live. Apple’s version 1.0 draft is still awaiting submission.</p>
     </div>
   </header>
   <main class="wrap">
@@ -101,7 +101,7 @@
         <button type="button" id="import">Import progress</button>
         <input type="file" id="progress-file" accept=".json,application/json" aria-label="Progress file" hidden>
       </div>
-      <p class="notice" id="save-note">Checkmarks save in this browser. To move your progress, download it here and import the file on your other device.</p>
+      <p class="notice" id="save-note">Checkmarks save in this browser. Download progress here and import it on the other device to combine completed tasks. Build 45 device checks start open.</p>
       <p class="notice" id="feedback" role="status"></p>
       <noscript><p class="notice">Enable JavaScript to save checkmarks and view progress.</p></noscript>
     </div>
@@ -118,26 +118,32 @@
       <ul class="checklist">
         <li>
           <label class="task">
-            <input type="checkbox" id="iphone-build44-install">
-            <span><strong>Install build 44 and test first sign-in</strong><small>Open TestFlight → Finance Fable → Update or Install and confirm 1.0.0 (44). For clean-install coverage, use a test login. Complete MFA and confirm Home opens. Put the app in the background and reopen it to confirm the same workspace.</small></span>
+            <input type="checkbox" id="iphone-build45-install">
+            <span><strong>Clean-install build 45 and sign in</strong><small>Open TestFlight → Finance Fable. Confirm 1.0.0 (45) and use a fictional account for a clean install. Complete MFA, confirm Overview opens to its workspace, then background and reopen. Verify the app-switcher preview hides amounts.</small></span>
           </label>
         </li>
         <li>
           <label class="task">
-            <input type="checkbox" id="iphone-build44-passkey">
-            <span><strong>Test passkey or biometric sign-in</strong><small>From All tools → Settings → Passkeys &amp; biometrics, confirm a passkey is available. At sign-in, use “Use a passkey instead” and approve with Face ID, Touch ID, or the device passcode as supported. Keep the authenticator available as a fallback.</small></span>
+            <input type="checkbox" id="iphone-build45-passkey">
+            <span><strong>Try a passkey or Face ID</strong><small>Use the supported sign-in or unlock method. Check that the instructions match the device and that you can return to the same account. Test authenticator recovery with a disposable login.</small></span>
           </label>
         </li>
         <li>
           <label class="task">
-            <input type="checkbox" id="iphone-build44-savings-rate">
-            <span><strong>Check Savings rate wording</strong><small>Open All tools → Money in &amp; out → Savings rate → About the savings rate. Expect “Refunds reduce attributable spending. Unidentified deposits stay outside confirmed income.”</small></span>
+            <input type="checkbox" id="iphone-build45-settings">
+            <span><strong>Use Settings with VoiceOver and larger text</strong><small>Open All tools → Settings. Open a picker, change the value and dismiss it. Listen for the field name and both values, and check where focus returns. Make a fictional profile edit and try Keep editing and Discard.</small></span>
           </label>
         </li>
         <li>
           <label class="task">
-            <input type="checkbox" id="iphone-build44-legal-links">
-            <span><strong>Open all three Membership legal links</strong><small>Open All tools → Membership → Terms &amp; privacy. Check Terms of service, Apple standard license agreement, and Privacy policy. Verify each opens, the December 7 Privacy Policy renders, and you can return to Membership.</small></span>
+            <input type="checkbox" id="iphone-build45-legal">
+            <span><strong>Open and return from the legal links</strong><small>While signed out, open the Privacy Policy and Terms. Follow the Plaid privacy and Apple license links and navigate back to the document. After sign-in, open the three links under Membership → Terms &amp; privacy.</small></span>
+          </label>
+        </li>
+        <li>
+          <label class="task">
+            <input type="checkbox" id="iphone-build45-chart">
+            <span><strong>Read the savings rate and monthly chart</strong><small>Compare Money in &amp; out → Savings rate with Cash flow for the same dates. Open About the savings rate and look for “Refunds reduce attributable spending.” Check that VoiceOver reads month, signed amount and units in order.</small></span>
           </label>
         </li>
       </ul>
@@ -149,14 +155,26 @@
       <ul class="checklist">
         <li>
           <label class="task">
-            <input type="checkbox" id="ipad-build44-upgrade">
-            <span><strong>Update to build 44 and reopen</strong><small>In TestFlight confirm 1.0.0 (44). Open Finance Fable, confirm the expected workspace, test passkey or biometric sign-in where supported, then background and reopen the app.</small></span>
+            <input type="checkbox" id="ipad-build45-upgrade">
+            <span><strong>Update to build 45 and reopen</strong><small>In TestFlight, update the existing beta if available and confirm 1.0.0 (45). Sign in with MFA and open Overview. Try the available passkey, Touch ID or Face ID option. Background and reopen, checking the app-switcher preview and workspace.</small></span>
           </label>
         </li>
         <li>
           <label class="task">
-            <input type="checkbox" id="ipad-build44-orientation">
-            <span><strong>Check portrait and landscape</strong><small>Open Home, Transactions, Cash flow and Membership in both orientations. Use the sidebar when visible and All tools in the compact layout. Search, open a transaction, dismiss the keyboard and return. Check that amounts, menus, date controls and buttons remain readable and reachable.</small></span>
+            <input type="checkbox" id="ipad-build45-orientation">
+            <span><strong>Use portrait and landscape</strong><small>Rotate on Home, Transactions, Cash flow and Membership. Open a filter, date picker and transaction detail. Check long amounts, labels and controls in both orientations.</small></span>
+          </label>
+        </li>
+        <li>
+          <label class="task">
+            <input type="checkbox" id="ipad-build45-settings">
+            <span><strong>Check Settings, legal links and focus on iPad</strong><small>Use the available navigation to open Settings. With VoiceOver and larger text, change a picker, dismiss it and check focus. Test Keep editing and Discard on a fictional profile edit. While signed out, follow the Plaid privacy and Apple license links and return.</small></span>
+          </label>
+        </li>
+        <li>
+          <label class="task">
+            <input type="checkbox" id="ipad-build45-chart">
+            <span><strong>Read the chart on iPad</strong><small>Check Savings rate and Cash flow for the same dates. On the monthly chart, move VoiceOver through a spending month, a net refund and a zero month. Confirm the order, signed amounts and units as you rotate.</small></span>
           </label>
         </li>
       </ul>
@@ -168,38 +186,50 @@
       <ul class="checklist">
         <li>
           <label class="task">
-            <input type="checkbox" id="build44-run-sync">
-            <span><strong>Run one normal sync with an eligible linked bank</strong><small>In All tools → Settings → Connections, choose Connect and sync → Sync all accounts. On wide iPad use Bank connections in the sidebar. Expect “Bank sync finished” and an updated last-successful timestamp on the connection. Check the status if the app says the update is partial or pending.</small></span>
+            <input type="checkbox" id="build45-plaid-link">
+            <span><strong>Cancel, link and reconnect a test bank</strong><small>Open Settings → Connections and use a designated test institution. Cancel before linking and confirm processing ends. Link one institution, cancel adding a second, and check that the first appears once. Try the browser return, delayed handoff and reconnect where supported.</small></span>
           </label>
         </li>
         <li>
           <label class="task">
-            <input type="checkbox" id="device-build44-plaid-logos">
-            <span><strong>Check a Plaid logo and a category icon on both devices</strong><small>Open All tools → Transactions → Search transactions. On a new or changed Plaid row with eligible artwork, compare the logo, merchant, date and amount in the list and detail. Also check Home’s Recent activity or Recent transactions when the row appears there. Check an item without artwork for a category icon. Older unchanged transactions may keep category icons. If the provider returns no eligible artwork, leave the logo check open.</small></span>
+            <input type="checkbox" id="build45-run-sync">
+            <span><strong>Check the sync result</strong><small>From Connections → Connect and sync choose Sync all accounts, or use Bank connections on wide iPad. One refresh is enough for a shared fictional workspace. Check the last successful sync and the status after a supported failure.</small></span>
           </label>
         </li>
         <li>
           <label class="task">
-            <input type="checkbox" id="device-bank-return">
-            <span><strong>Test bank linking, browser return and reconnect</strong><small>Use an approved test connection. In Connections tap Link a bank, complete the authorization and confirm the browser returns to Finance Fable. Test Reconnect bank when the test connection offers it and verify the connection status refreshes.</small></span>
+            <input type="checkbox" id="build45-plaid-artwork">
+            <span><strong>Compare a merchant logo and a category icon</strong><small>On both devices, open the same new or changed transaction. Check merchant, category, date, amount and artwork in detail and on Home if shown. Check a row without artwork for its category icon. Leave this open if the test institution supplies no eligible logo.</small></span>
           </label>
         </li>
         <li>
           <label class="task">
-            <input type="checkbox" id="device-calculations">
-            <span><strong>Spot-check calculations with test data</strong><small>A manual deposit and a linked PayPal purchase should each count once. An amount labeled Currency not reported stays out of USD totals.</small></span>
+            <input type="checkbox" id="build45-calculations">
+            <span><strong>Reconcile spending and savings</strong><small>For $10,000 of confirmed income and $6,665.40 of spending, both savings rates should show 33.3%. Positive monthly spending plots above zero, net refunds below it and zero on the baseline. A linked PayPal purchase counts once.</small></span>
           </label>
         </li>
         <li>
           <label class="task">
-            <input type="checkbox" id="device-household-access">
-            <span><strong>Retest Viewer removal in a disposable household</strong><small>With the Viewer signed in on another device, use Settings → Household → Members → Member options → Remove member as the test owner. On the former Viewer’s device, reopen and confirm the old shared transactions, details and CSV export are inaccessible.</small></span>
+            <input type="checkbox" id="build45-import-currency">
+            <span><strong>Check transaction and export totals</strong><small>Use fictional independent Apple Card purchases and a split CSV transaction. Compare the rows, totals, original currency labels and download. An amount labeled “Currency not reported” stays outside USD totals.</small></span>
           </label>
         </li>
         <li>
           <label class="task">
-            <input type="checkbox" id="device-account-deletion">
-            <span><strong>Retest deletion with a separate disposable login</strong><small>Open Settings → Security and account deletion → Delete account. After confirmation, verify the test account is signed out and the former login is rejected.</small></span>
+            <input type="checkbox" id="build45-manual-workspace">
+            <span><strong>Check a manual-only workspace and joint accounts</strong><small>With default sample-account settings and no linked bank, enter one fictional deposit. Verify the ledger, balance and Overview each count it once. Check shared balances and ownership on a fictional joint account.</small></span>
+          </label>
+        </li>
+        <li>
+          <label class="task">
+            <input type="checkbox" id="build45-household-access">
+            <span><strong>Revoke a fictional Viewer’s access</strong><small>Use a disposable household with the Viewer signed in on the other device. After removing the Viewer, reopen as that Viewer. Shared Transactions, details, Cash flow and export should all deny access.</small></span>
+          </label>
+        </li>
+        <li>
+          <label class="task">
+            <input type="checkbox" id="build45-account-deletion">
+            <span><strong>Check deletion from incomplete MFA setup</strong><small>Use a separate disposable login. During initial authenticator setup, request deletion, switch to the test mailbox and complete fresh identity confirmation. Verify return to sign-in and rejection of the old login. Keep subscription testers and reviewer access available.</small></span>
           </label>
         </li>
       </ul>
@@ -211,32 +241,56 @@
       <ul class="checklist">
         <li>
           <label class="task">
-            <input type="checkbox" id="membership-capture">
-            <span><strong>Capture the Membership offers on iPhone</strong><small>Before either purchase, open All tools → Membership → Membership options. Keep the native screenshot showing the offer price and period. Capture both offers, using one original if both fit legibly. Test targets are $9.99 monthly and $90.00 yearly.</small></span>
+            <input type="checkbox" id="build45-monthly-capture">
+            <span><strong>Save the original Monthly screenshot</strong><small>Before purchasing, open All tools → Membership on iPhone. Capture the $9.99 monthly offer and billing period with private details out of view. Keep the original for the private review slot.</small></span>
           </label>
         </li>
         <li>
           <label class="task">
-            <input type="checkbox" id="sandbox-monthly">
-            <span><strong>Buy and restore Monthly in Sandbox</strong><small>Use a dedicated test-account pair. Tap Subscribe monthly, check the price and period in Apple’s sheet, then verify Membership and a paid view unlock. Reopen or reinstall and sign in with the same pair. Tap Restore purchases, under Membership options → Manage membership if needed. Check that paid access returns.</small></span>
+            <input type="checkbox" id="build45-yearly-capture">
+            <span><strong>Save the original Yearly screenshot</strong><small>Capture the $90.00 yearly offer and period before purchasing. One original can serve both products if it clearly shows both offers. Check renewal terms and the legal links.</small></span>
           </label>
         </li>
         <li>
           <label class="task">
-            <input type="checkbox" id="sandbox-yearly">
-            <span><strong>Buy and restore Yearly in Sandbox</strong><small>Use a separate test-account pair. Tap Subscribe yearly, check the price and period in Apple’s sheet, then verify Membership and a paid view unlock. Reopen or reinstall and sign in with the same pair. Tap Restore purchases and check that paid access returns.</small></span>
+            <input type="checkbox" id="build45-sandbox-retry">
+            <span><strong>Cancel → empty Restore → retry the same plan</strong><small>Use an eligible test pair with empty history. Cancel Apple’s Sandbox sheet and tap Restore purchases. Verify access stays unpaid. After Apple verifies the empty history, retry the same plan with the same pair within five minutes. Expect one sheet. Other plans should stay blocked while unresolved. Record any pending result.</small></span>
           </label>
         </li>
         <li>
           <label class="task">
-            <input type="checkbox" id="sandbox-expiry">
-            <span><strong>Verify Sandbox renewal and expiry</strong><small>Turn renewal off for one disposable subscription and verify access through expiry. After expiry, check that access ends and the purchase option returns.</small></span>
+            <input type="checkbox" id="build45-sandbox-monthly">
+            <span><strong>Buy and restore Monthly in Sandbox</strong><small>Use the assigned Monthly Finance Fable login and U.S. Apple Sandbox account. Confirm $9.99 per month on Apple’s sheet. Approve once, verify Membership and a paid view unlock, then restore after reinstalling or on the other device with the same pair.</small></span>
           </label>
         </li>
         <li>
           <label class="task">
-            <input type="checkbox" id="device-results">
-            <span><strong>Record both device results and retest fixes</strong><small>Keep the build, device, operating-system version, time and result. For a failure, record the screen and steps in private TestFlight feedback and redact account or bank details.</small></span>
+            <input type="checkbox" id="build45-sandbox-yearly">
+            <span><strong>Buy and restore Yearly in Sandbox</strong><small>Use the separate Yearly test pair. Confirm $90.00 per year on Apple’s sheet. Approve once, verify paid access, reopen and restore on the other device or after reinstalling. Confirm one membership for that workspace.</small></span>
+          </label>
+        </li>
+        <li>
+          <label class="task">
+            <input type="checkbox" id="build45-sandbox-deferred">
+            <span><strong>Check deferred and declined purchases</strong><small>If the sandbox supports it, exercise approval and decline separately. Pending or declined purchases keep access locked. Approval unlocks the applicable account once.</small></span>
+          </label>
+        </li>
+        <li>
+          <label class="task">
+            <input type="checkbox" id="build45-sandbox-expiry">
+            <span><strong>Check renewal, expiry and revocation</strong><small>Turn off Sandbox renewal and check access lasts through expiry, then the purchase option returns. Exercise a refund or revocation and verify only the affected membership loses access.</small></span>
+          </label>
+        </li>
+        <li>
+          <label class="task">
+            <input type="checkbox" id="build45-sandbox-deletion">
+            <span><strong>Check deletion after canceled checkout</strong><small>If a separate disposable Sandbox pair is available, complete empty-history reconciliation after a cancellation, then request deletion with fresh identity confirmation. Preserve the Monthly, Yearly and reviewer logins.</small></span>
+          </label>
+        </li>
+        <li>
+          <label class="task">
+            <input type="checkbox" id="build45-device-results">
+            <span><strong>Record both device results</strong><small>Record Pass, Fail or Untested by step with the build, device model and OS. Tick a check when it passes. For failures or unavailable cases, record the reason, local time with time zone and sanitized message privately. Retain the two original screenshots.</small></span>
           </label>
         </li>
       </ul>
@@ -249,49 +303,55 @@
         <li>
           <label class="task">
             <input type="checkbox" id="review-monthly-ready">
-            <span><strong>Upload the private Monthly review screenshot</strong><small>In App Store Connect, open the Monthly product → App Review Information → Screenshot. Verify the upload finishes and the product is ready to submit.</small></span>
+            <span><strong>Upload the private Monthly screenshot</strong><small>In App Store Connect, open Monthly → App Review Information → Screenshot. Check the uploaded offer and wait for processing. Verify Monthly is Ready to Submit.</small></span>
           </label>
         </li>
         <li>
           <label class="task">
             <input type="checkbox" id="review-yearly-ready">
-            <span><strong>Upload the private Yearly review screenshot</strong><small>Repeat for Yearly. Confirm the intended offer is visible in each uploaded image.</small></span>
+            <span><strong>Upload the private Yearly screenshot</strong><small>Under Yearly, upload the original showing the yearly offer. Verify processing and Ready to Submit.</small></span>
           </label>
         </li>
         <li>
           <label class="task">
             <input type="checkbox" id="review-purchase-login">
-            <span><strong>Verify separate reviewer purchase access</strong><small>Verify a Sandbox-eligible purchase-review login in a clean or expired state and confirm the existing fictional walkthrough login still works. Record access instructions privately in App Store Connect.</small></span>
+            <span><strong>Verify separate reviewer purchase access</strong><small>Verify a clean or expired sandbox purchase-review login and the fictional walkthrough login. Add their tested instructions privately in App Store Connect.</small></span>
           </label>
         </li>
         <li>
           <label class="task">
             <input type="checkbox" id="review-publish-privacy">
-            <span><strong>Confirm and publish App Privacy answers</strong><small>Check the signed candidate, direct Plaid image requests, current policy, and the final App Privacy label.</small></span>
+            <span><strong>Approve and publish the App Privacy answers</strong><small>Check the signed candidate, direct Plaid image requests, the current policy and support disclosures against the final label.</small></span>
           </label>
         </li>
         <li>
           <label class="task">
             <input type="checkbox" id="review-final-content-rights">
-            <span><strong>Confirm Plaid and listing content rights</strong><small>Confirm the permitted scope of merchant artwork display and URL retention. Review third-party listing material and the App Store content-rights declaration.</small></span>
+            <span><strong>Confirm Plaid and listing content rights</strong><small>Verify the terms for displaying merchant artwork and retaining its URL. Review third-party listing material and the App Store content-rights declaration.</small></span>
           </label>
         </li>
         <li>
           <label class="task">
             <input type="checkbox" id="review-listing-validation">
-            <span><strong>Rerun final listing and Business validation</strong><small>Check storefront and product metadata, screenshots and previews, agreements, export compliance, and the reviewer instructions.</small></span>
+            <span><strong>Check the listing and Business requirements</strong><small>Review screenshot crops in Apple’s Media Manager, the alternate iPhone screenshots, previews, metadata, agreements and tax and banking status.</small></span>
           </label>
         </li>
         <li>
           <label class="task">
-            <input type="checkbox" id="review-select-build">
-            <span><strong>Select the accepted build and confirm Manual Release</strong><small>After both devices pass, select the accepted TestFlight build on the version 1.0 draft. Recheck final validation and confirm Manual Release.</small></span>
+            <input type="checkbox" id="build45-audit-retest">
+            <span><strong>Close the independent audit and retest fixes</strong><small>Review findings against the audited release. Resolve release blockers and verify fixes on the candidate that will be submitted.</small></span>
+          </label>
+        </li>
+        <li>
+          <label class="task">
+            <input type="checkbox" id="build45-review-select">
+            <span><strong>Select the accepted build for version 1.0</strong><small>The draft had build 40 selected on December 8. After device acceptance and owner approval, select the accepted build, confirm Manual Release and clear Apple’s final validation for the app and both products.</small></span>
           </label>
         </li>
         <li>
           <label class="task">
             <input type="checkbox" id="review-submit">
-            <span><strong>Get approval and send the first submission</strong><small>After approval, include version 1.0, the Membership subscription group, Monthly and Yearly together. Record the App Review submission ID privately.</small></span>
+            <span><strong>Get owner approval and submit to App Review</strong><small>Include version 1.0, the Membership subscription group, Monthly and Yearly together. Record the submission ID privately after the owner authorizes submission.</small></span>
           </label>
         </li>
       </ul>
@@ -304,24 +364,45 @@
         <li>
           <label class="task">
             <input type="checkbox" id="launch-apple-payments">
-            <span><strong>Verify production purchase readiness</strong><small>Confirm the authorized launch configuration and entitlement delivery before enabling customer purchases.</small></span>
+            <span><strong>Verify notifications and enable checkout at launch</strong><small>Confirm production notification delivery and entitlement reconciliation before enabling U.S. customer purchases at the authorized time.</small></span>
           </label>
         </li>
         <li>
           <label class="task">
             <input type="checkbox" id="launch-operational-readiness">
-            <span><strong>Clear the final release checks</strong><small>Verify support, incident ownership and recovery readiness for the release.</small></span>
+            <span><strong>Close the company’s public-launch checks</strong><small>Confirm counsel, insurance, incident ownership, Plaid notification practice, exact-release security testing, and a signed restore that preserves later deletions and revocations.</small></span>
+          </label>
+        </li>
+        <li>
+          <label class="task">
+            <input type="checkbox" id="launch-paid-web">
+            <span><strong>Verify annual web checkout if paid web launches too</strong><small>Using an authorized transaction, verify the $90 base price, applicable tax, receipt, paid workspace, and cancellation or portal handling.</small></span>
           </label>
         </li>
         <li>
           <label class="task">
             <input type="checkbox" id="launch-publish">
-            <span><strong>Approve Manual Release and verify the storefront</strong><small>After the owner approves release, check the U.S. listing, install, sign-in, StoreKit prices and service health.</small></span>
+            <span><strong>Approve Manual Release and verify the U.S. storefront</strong><small>After Apple approval and the owner’s release decision, verify the public U.S. listing, install, sign-in, StoreKit prices and service health.</small></span>
+          </label>
+        </li>
+        <li>
+          <label class="task">
+            <input type="checkbox" id="launch-public-checkout">
+            <span><strong>Check a public purchase and monitor the first 48 hours</strong><small>Use an authorized transaction to verify purchase and restore. Monitor billing, crashes, bank sync and support for the first 24–48 hours.</small></span>
           </label>
         </li>
       </ul>
       <p class="empty" hidden>All tasks in this section are complete.</p>
     </section>
+    <details>
+      <summary>Verified December 8, 2026</summary>
+      <ul>
+        <li>Apple marked build 45 Valid and In Beta Testing in both existing internal groups. The signed iPhone and iPad archive passed its signing, SDK and privacy checks.</li>
+        <li>The website and mobile API serve the audited release. Readiness, legal links and access checks passed after both migrations. The existing sync worker passed its health check.</li>
+        <li>The two designated testers can access sandbox plans. Regular customer Apple purchases remain disabled.</li>
+        <li>Apple’s draft has build 40 selected with Manual Release and zero review submissions.</li>
+      </ul>
+    </details>
   </main>
   <script>
     (() => {
@@ -353,7 +434,12 @@
             data.completed.some(id => typeof id !== "string" || !/^[a-z0-9-]{1,100}$/.test(id))) {
           throw new Error("Invalid release progress file");
         }
-        return data.completed.filter(id => taskIds.has(id));
+        // Earlier local copies used different names for two unchanged launch checks.
+        const aliases = new Map([
+          ["launch-billing", "launch-apple-payments"],
+          ["launch-company-checks", "launch-operational-readiness"],
+        ]);
+        return data.completed.map(id => aliases.get(id) ?? id).filter(id => taskIds.has(id));
       }
 
       function serializeProgress() {
