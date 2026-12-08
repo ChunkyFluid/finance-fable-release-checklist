@@ -326,14 +326,20 @@
         </li>
         <li>
           <label class="task">
-            <input type="checkbox" id="review-publish-privacy">
-            <span><strong>Approve and publish the App Privacy answers</strong><small>The saved answers cover build 45’s signed manifests. Confirm how the image provider retains or links request data, and confirm actual phone-number and support practices. Then approve and publish the label.</small></span>
+            <input type="checkbox" id="build45-publish-updated-privacy">
+            <span><strong>Confirm logo-request data practices and publish App Privacy</strong><small>Ask Plaid what its image service retains from a logo request, for how long, whether it links that information to a person or device, and how it uses it. Reconcile the answer with the draft before approving the label.</small></span>
           </label>
         </li>
         <li>
           <label class="task">
-            <input type="checkbox" id="review-final-content-rights">
-            <span><strong>Resolve the merchant artwork declaration</strong><small>Build 45 can display third-party merchant logos. Verify rights to display the supplied logos, retain their URLs and use any marks shown in listing media. Then correct Apple’s existing “no third-party content” answer.</small></span>
+            <input type="checkbox" id="build45-confirm-plaid-logo-rights">
+            <span><strong>Confirm the rights to display Plaid logos and retain their URLs</strong><small>Verify display, URL storage and removal terms for the matching transaction. The draft still says “no third-party content.” Apple’s other choice certifies the necessary rights. Resolve this before submission.</small></span>
+          </label>
+        </li>
+        <li>
+          <label class="task">
+            <input type="checkbox" id="release-verify-household-privacy-manifest">
+            <span><strong>Verify household Contacts in the signed privacy manifest</strong><small>Build 45 stores household invitations and members for sharing. Its embedded manifest omits this Contacts disclosure. Verify the corrected manifest in the signed candidate chosen for submission.</small></span>
           </label>
         </li>
         <li>
@@ -403,11 +409,12 @@
     <details>
       <summary>Verified December 8, 2026</summary>
       <ul>
-        <li>Apple marked build 45 Valid and In Beta Testing in both existing internal groups. The signed iPhone and iPad archive passed its signing, SDK and privacy checks.</li>
+        <li>Apple marked build 45 Valid and In Beta Testing in both existing internal groups. The iPhone and iPad archive passed signing and SDK checks. Its embedded privacy manifest still needs the household Contacts entry.</li>
         <li>The website and mobile API serve the audited release. Readiness, legal links and access checks passed after both migrations. The existing sync worker passed its health check.</li>
         <li>The two designated testers can access sandbox plans. Regular customer Apple purchases remain disabled.</li>
         <li>Apple’s draft has build 40 selected with Manual Release and zero review submissions.</li>
-        <li>Apple’s saved privacy draft covers the data types and purposes declared in the signed app. The privacy and support links are working. Free and Paid Apps agreements, banking, tax and compliance showed Active.</li>
+        <li>The App Privacy draft now covers 16 data types. Household invitations and membership are disclosed under Contacts for app functionality, linked to identity, with no tracking. The current app does not request access to the device’s address book.</li>
+        <li>The phone and support disclosures cover Plaid’s optional returning-user phone flow and Finance Fable’s email support. The Privacy Policy and support links are working. Apple showed Active for both agreements, banking, tax and compliance.</li>
       </ul>
     </details>
   </main>
