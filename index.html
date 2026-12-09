@@ -321,7 +321,7 @@
         <li>
           <label class="task">
             <input type="checkbox" id="review-purchase-login">
-            <span><strong>Verify separate reviewer purchase access</strong><small>The walkthrough login passed. After the sandbox purchase and restore tests, verify that the separate purchase-review account can buy again in a clean or expired state. Save its tested instructions privately in App Store Connect.</small></span>
+            <span><strong>Verify separate reviewer purchase access</strong><small>The walkthrough login passed MFA again on December 9. Both device testers can see the Sandbox plans. After purchase and restore testing, verify a clean or expired purchase-review account and save its access instructions privately.</small></span>
           </label>
         </li>
         <li>
@@ -345,7 +345,7 @@
         <li>
           <label class="task">
             <input type="checkbox" id="review-listing-validation" checked>
-            <span><strong>Listing media and Business checks complete</strong><small>Four older screenshots were removed from the alternate iPhone display size so Apple can scale the current iPhone set. Six screenshots and a preview remain for each primary device. Both agreements, banking, tax and compliance showed Active.</small></span>
+            <span><strong>Listing and subscription review notes verified</strong><small>Six screenshots and a preview remain for each primary device. Both agreements, banking, tax and compliance showed Active. The private notes for Monthly and Yearly now give the U.S. price and billing period.</small></span>
           </label>
         </li>
         <li>
@@ -357,7 +357,7 @@
         <li>
           <label class="task">
             <input type="checkbox" id="build46-review-select">
-            <span><strong>Select the accepted build for version 1.0</strong><small>The draft had build 40 selected on December 8. After device acceptance and owner approval, select the accepted build, confirm Manual Release and clear Apple’s final validation for the app and both products.</small></span>
+            <span><strong>Select the accepted build for version 1.0</strong><small>The draft had build 40 selected on December 9. After device acceptance and owner approval, select the accepted build, confirm Manual Release and clear Apple’s final validation for the app and both products.</small></span>
           </label>
         </li>
         <li>
@@ -387,8 +387,14 @@
         </li>
         <li>
           <label class="task">
-            <input type="checkbox" id="launch-paid-web">
-            <span><strong>Verify annual web checkout if paid web launches too</strong><small>Using an authorized transaction, verify the $90 base price, applicable tax, receipt, paid workspace, and cancellation or portal handling.</small></span>
+            <input type="checkbox" id="launch-stripe-yearly-configuration" checked disabled>
+            <span><strong>Live $90 yearly Stripe offer and app logic verified</strong><small>The live Stripe price is active and the portal allows cancellation at period end. The isolated application verified renewal consent, automatic tax settings, initial access after payment and access through the paid period after cancellation.</small></span>
+          </label>
+        </li>
+        <li>
+          <label class="task">
+            <input type="checkbox" id="launch-stripe-yearly-sandbox">
+            <span><strong>Verify Stripe-hosted yearly checkout in Sandbox</strong><small>Use Stripe Sandbox to verify the $90 base price, calculated tax, paid invoice, workspace access and cancellation. Keep the provider-hosted result separate from the local simulation.</small></span>
           </label>
         </li>
         <li>
@@ -407,7 +413,7 @@
       <p class="empty" hidden>All tasks in this section are complete.</p>
     </section>
     <details>
-      <summary>Verified December 8, 2026</summary>
+      <summary>Verified December 8–9, 2026</summary>
       <ul>
         <li>Apple marked build 46 Valid and In Beta Testing in both internal groups. The upload completed with zero errors or warnings. The signed iPhone and iPad app includes the household Contacts declaration, and all 17 privacy manifests were compared with build 45.</li>
         <li>The website and mobile API serve the audited release. Readiness, legal links and access checks passed after both migrations. The existing sync worker passed its health check.</li>
@@ -431,6 +437,8 @@
       }));
       const tasks = groups.flatMap(group => group.tasks);
       const supportedProgressIds = new Set(tasks.map(task => task.id));
+      // Keep the earlier annual checkout marker in backups.
+      supportedProgressIds.add("launch-paid-web");
       // Preserve build 45 results in downloads while counting only current tasks.
       for (const task of tasks) {
         if (task.id.includes("build46-")) supportedProgressIds.add(task.id.replace("build46-", "build45-"));
